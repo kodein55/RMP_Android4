@@ -36,7 +36,9 @@ public class MainActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_CODE_SECOND && resultCode == RESULT_OK) {
             long millis = data.getLongExtra("selected_millis", 0);
-            Toast.makeText(this, "Selected date/time: " + millis, Toast.LENGTH_LONG).show();
+            java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd.MM.yyyy HH:mm", java.util.Locale.getDefault());
+            String dateString = sdf.format(new java.util.Date(millis));
+            Toast.makeText(this, "Selected date/time: " + dateString, Toast.LENGTH_LONG).show();
         }
     }
 }
